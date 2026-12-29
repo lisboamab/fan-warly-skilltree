@@ -80,7 +80,7 @@ A = [
  ("Uma árvore de habilidades de fã para o Warly, com 30 habilidades em 4 ramos, mais a afinidade lunar e sombria.", ["[b]Viagem:[/b] panela portátil mais rápida, bolsas maiores, recolher a cozinha com a comida no fogo e uma Marmita", "[b]Temperos:[/b] mais tempero por moagem, efeitos mais longos, Pó de Chifre, Taco de presunto temperado e dois temperos no mesmo prato", "[b]Mesa:[/b] memória de pratos mais leve, mais carne, pratos favoritos dos aliados e a Bouillabaisse da Maman", "[b]Café com Leite:[/b] ordenha, Batedeira Portátil para iogurte, manteiga e Brie, e café trazido por um tucano", "[b]Afinidade:[/b] pratos lunares e sombrios, e temperos planares"], "Esta é uma versão inicial (0.2). Avise se achar erros. Se a Klei lançar uma árvore oficial do Warly, esta se desliga sozinha.", "Créditos", "A maior parte das ideias veio de jogadores no fórum da Klei. Obrigado! Cada tópico abaixo vem seguido das habilidades que inspirou. As que não aparecem na lista foram criadas para este mod ou estão em muitas propostas, sem um primeiro autor claro. Algum crédito está errado ou faltando? Comente e eu corrijo.", "Don't Starve Together e Warly pertencem à Klei Entertainment. Este não é um conteúdo oficial."),
  ("粉丝制作的沃利技能树：4个分支加月亮与暗影亲和，共30个技能。", ["[b]旅行：[/b]更快的便携烹饪锅、更大的厨师袋、烹饪中也能收起厨具、饭盒", "[b]香料：[/b]每次研磨得到更多香料、更长的效果、羊角粉、调味火腿棒、一道料理两种香料", "[b]餐桌：[/b]更宽松的食物记忆、更多肉、队友最爱的料理、妈妈的马赛鱼汤", "[b]牛奶咖啡：[/b]挤奶、制作酸奶黄油和奶酪的便携搅乳器、巨嘴鸟带来的咖啡", "[b]亲和：[/b]新的月亮与暗影料理，以及位面香料"], "这是早期版本（0.2），欢迎反馈问题。如果Klei推出官方沃利技能树，本技能树会自动关闭。", "鸣谢", "大部分创意来自Klei论坛的玩家，感谢你们！下面每个主题后面列出了它启发的技能。未列出的技能为本模组原创，或出现在许多提案中而没有明确的最初作者。如果署名有误或遗漏，请留言，我会更正。", "《饥荒联机版》及沃利归Klei Entertainment所有。本模组不是官方内容。"),
 ]
-w = ["[h1]Bruno's Warly Skill Tree[/h1]", '[b]English · Português · 中文[/b]', '']
+w = ["[h1]Fan Warly Skill Tree[/h1]", '[b]English · Português · 中文[/b]', '']
 for (i, it, av, ct, cr, kl), (idioma, *_) in zip(A, CAB):
     w += [f'[h2]{idioma}[/h2]', i, '[list]'] + ['[*]' + x for x in it] + ['[/list]', av, '', f'[b]{ct}:[/b] {cr}', kl, '']
 w += ['[h2]Credits · Créditos · 鸣谢[/h2]', '[list]']
@@ -91,7 +91,7 @@ w += ['[/list]', "[b]Klei Entertainment[/b]: Don't Starve Together, Warly, Shipw
 txt = '\n'.join(w); open(R + '/workshop/descricao.txt', 'w', encoding='utf8').write(txt)
 print('descricao:', len(txt), 'caracteres,', len(txt.encode()), 'bytes (limite 8000)')
 
-rd = ["# Bruno's Warly Skill Tree", '', '![preview](workshop/preview.jpg)', '']
+rd = ["# Fan Warly Skill Tree", '', '![preview](workshop/preview.jpg)', '']
 for l, ((i, it, av, ct, cr, kl), (idioma, *_)) in enumerate(zip(A, CAB)):
     rd += [f'## {idioma}', '', i, ''] + ['- ' + re.sub(r'\[/?b\]', '**', x) for x in it] + ['', av, '', f'**{ct}:** {cr.split(". ")[0] if l < 2 else cr.split("。")[0]}. [CREDITS.md](CREDITS.md)', '', kl, '']
 open(R + '/README.md', 'w', encoding='utf8').write('\n'.join(rd))

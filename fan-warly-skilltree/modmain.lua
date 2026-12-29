@@ -1,4 +1,4 @@
--- Bruno's Warly Skill Tree. Origem de cada ideia: CREDITS.md.
+-- Fan Warly Skill Tree. Origem de cada ideia: CREDITS.md.
 
 local _G = GLOBAL
 local require, STRINGS, TUNING, ACTIONS = _G.require, _G.STRINGS, _G.TUNING, _G.ACTIONS
@@ -54,7 +54,7 @@ else
 
     -- No menu principal o mod não está carregado, e o jogo apaga as escolhas de árvores que não conhece.
     -- Por isso o mod guarda uma cópia e a devolve ao entrar no mundo.
-    local ARQ = "brunos_warly_skilltree"
+    local ARQ = "fan_warly_skilltree"
     local Dados = require("skilltreedata")
     local salvar, carregar = Dados.Save, Dados.Load
     function Dados:Save(...)

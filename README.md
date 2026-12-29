@@ -1,4 +1,4 @@
-# Bruno's Warly Skill Tree
+# Fan Warly Skill Tree
 
 ![preview](workshop/preview.jpg)
 
