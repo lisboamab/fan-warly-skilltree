@@ -16,7 +16,7 @@ This is an early version (0.2). Please report bugs. If Klei releases an official
 
 **Credits:** Most ideas here come from players on the Klei forums. [CREDITS.md](CREDITS.md)
 
-Don't Starve Together and Warly belong to Klei Entertainment. This is not official content.
+Don't Starve Together and Warly belong to Klei Entertainment. This is not official content. Coffee plant art: Klei (Shipwrecked).
 
 ## Português
 

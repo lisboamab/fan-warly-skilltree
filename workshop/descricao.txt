@@ -13,7 +13,7 @@ A fan-made skill tree for Warly, with 30 skills in 4 branches plus lunar and sha
 This is an early version (0.2). Please report bugs. If Klei releases an official Warly tree, this one turns itself off.
 
 [b]Credits:[/b] Most ideas here come from players on the Klei forums. Thank you! Each thread below is followed by the skills it inspired. Skills not listed were created for this mod or appear in many proposals without a clear first author. Is a credit wrong or missing? Leave a comment and I will fix it.
-Don't Starve Together and Warly belong to Klei Entertainment. This is not official content.
+Don't Starve Together and Warly belong to Klei Entertainment. This is not official content. Coffee plant art: Klei (Shipwrecked).
 
 [h2]Português[/h2]
 Uma árvore de habilidades de fã para o Warly, com 30 habilidades em 4 ramos, mais a afinidade lunar e sombria.
