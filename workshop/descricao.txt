@@ -1,63 +1,129 @@
-[h1]Fan Warly Skill Tree[/h1]
-[b]English · Português · 中文[/b]
-
 [h2]English[/h2]
 A fan-made skill tree for Warly, with 30 skills in 4 branches plus lunar and shadow affinity.
-[list]
-[*][b]Travel:[/b] faster portable pot, bigger pouches, packing up your kitchen while it cooks, a Lunch Box
-[*][b]Spices:[/b] more spice per grind, longer effects, Horn Powder, seasoned Ham Bat, two spices on one dish
-[*][b]Table:[/b] softer food memory, better butchering, allies' favorite dishes, Maman's Bouillabaisse
-[*][b]Café au Lait:[/b] milking, a Portable Churn for yogurt, butter and Brie, and coffee brought by a toucan
-[*][b]Affinity:[/b] new lunar and shadow dishes, and planar spices
-[/list]
-This is an early version (0.2). Please report bugs. If Klei releases an official Warly tree, this one turns itself off.
 
-[b]Credits:[/b] Most ideas here come from players on the Klei forums. Thank you! Each thread below is followed by the skills it inspired. Skills not listed were created for this mod or appear in many proposals without a clear first author. Is a credit wrong or missing? Leave a comment and I will fix it.
-Don't Starve Together and Warly belong to Klei Entertainment. This is not official content. Coffee plant art: Klei (Shipwrecked).
+[b]TRAVEL[/b]
+- High Flame I, II: Portable Crock Pot cooks in 70%, then 60% of the normal time
+- Reinforced Pouch: Chef Pouch with 8 slots
+- Chilled Pouch: 10 slots, preserves like an Ice Box
+- Kitchen on the Go: pack up portable stations even with food cooking inside
+- Lunch Box: holds 4 kinds of dishes that never spoil
+- Extra Portion: 20% chance of an extra dish from the Portable Crock Pot
+
+[b]SPICES[/b]
+- Generous Hand: grinding yields 3 spices instead of 2
+- Lingering Flavor I, II: spices last 50% longer, then a full day, for everyone while Warly is alive
+- Horn Spice: grind a Volt Goat Horn into Horn Powder: +15% speed
+- Seasoned Meat: season a Ham Bat; each spice gives Warly a different bonus
+- Double Pinch: two spices on one dish, each lasting 25% less
+
+[b]TABLE[/b]
+- Patient Palate I, II: Warly forgets a repeated dish in 1.5 days, then 1 day and never below half value
+- Book of Tastes: examine allies to learn their favorite dish; near Warly it gives +15 sanity
+- Butcher I: 25% chance of extra meat from Warly's kills (not bosses)
+- Butcher II: extra 25% chance of a horn from Volt Goats and Beefalo
+- Seed Keeper: 30% chance to get back the seed of each crop cooked
+- Maman's Recipe: a Bouillabaisse that restores sanity, clears Warly's food memory and briefly blocks all damage
+
+[b]CAFÉ AU LAIT[/b]
+- Milking: milk charged Volt Goats and domesticated Beefalo every 3 days
+- Full Pail: 2 milk each time, every 2 days
+- Portable Churn: makes Fruit Yogurt and Dulce de Leche
+- Butter: 3 milk become Butter
+- Cheesemaker: Brie that never loses value, Fondue that also feeds everyone nearby
+- Memory of Home: 10% chance each day that a toucan brings coffee seeds; build a Portable Coffee Maker
+
+[b]AFFINITY[/b] (12 skills and a boss; pick one side)
+- Lunar Chef: Lune Pie: for 4 minutes, Gestalts ignore you and you resist sleep
+- Brilliant Spice: +15 planar damage, +10% damage to shadow creatures, 25% chance of a moonburst
+- Shadow Chef: Icker Jelly: for 4 minutes, whatever hits you is slowed
+- Horrific Spice: +10 planar defense, 10% less damage from shadow creatures, and a shell that blocks a hit every 15 seconds
+
+Early version (0.3.2). Please report bugs. If Klei releases an official Warly tree, this one turns itself off.
 
 [h2]Português[/h2]
 Uma árvore de habilidades de fã para o Warly, com 30 habilidades em 4 ramos, mais a afinidade lunar e sombria.
-[list]
-[*][b]Viagem:[/b] panela portátil mais rápida, bolsas maiores, recolher a cozinha com a comida no fogo e uma Marmita
-[*][b]Temperos:[/b] mais tempero por moagem, efeitos mais longos, Pó de Chifre, Taco de presunto temperado e dois temperos no mesmo prato
-[*][b]Mesa:[/b] memória de pratos mais leve, mais carne, pratos favoritos dos aliados e a Bouillabaisse da Maman
-[*][b]Café com Leite:[/b] ordenha, Batedeira Portátil para iogurte, manteiga e Brie, e café trazido por um tucano
-[*][b]Afinidade:[/b] pratos lunares e sombrios, e temperos planares
-[/list]
-Esta é uma versão inicial (0.2). Avise se achar erros. Se a Klei lançar uma árvore oficial do Warly, esta se desliga sozinha.
 
-[b]Créditos:[/b] A maior parte das ideias veio de jogadores no fórum da Klei. Obrigado! Cada tópico abaixo vem seguido das habilidades que inspirou. As que não aparecem na lista foram criadas para este mod ou estão em muitas propostas, sem um primeiro autor claro. Algum crédito está errado ou faltando? Comente e eu corrijo.
-Don't Starve Together e Warly pertencem à Klei Entertainment. Este não é um conteúdo oficial.
+[b]VIAGEM[/b]
+- Fogo Alto I, II: panela portátil cozinha em 70%, depois 60% do tempo normal
+- Bolsa Reforçada: Bolsa de mestre-cuca com 8 espaços
+- Bolsa Gelada: 10 espaços, conserva como uma geladeira
+- Cozinha nas Costas: recolha as estações portáteis mesmo com comida no fogo
+- Marmita: guarda 4 tipos de prato, que não estragam
+- Porção Extra: 20% de chance de um prato a mais na panela portátil
+
+[b]TEMPEROS[/b]
+- Mão Cheia: cada moagem rende 3 temperos em vez de 2
+- Sabor que Fica I, II: temperos duram 50% mais, depois um dia inteiro, para todos, com Warly vivo
+- Tempero de Chifre: moa Chifre de Bode elétrico em Pó de Chifre: +15% de velocidade
+- Carne Temperada: tempere o Taco de presunto; cada tempero dá um bônus diferente ao Warly
+- Pitada Dupla: dois temperos no mesmo prato, cada um durando 25% menos
+
+[b]MESA[/b]
+- Paladar Paciente I, II: Warly esquece um prato repetido em 1 dia e meio, depois em 1 dia e sem cair abaixo da metade do valor
+- Caderno de Gostos: examine aliados para saber o prato favorito; perto do Warly, ele dá +15 de sanidade
+- Açougueiro I: 25% de chance de carne extra nos abates do Warly (exceto chefes)
+- Açougueiro II: 25% de chance a mais de chifre de Bodes elétricos e Bífalos
+- Guarda-Sementes: 30% de chance de recuperar a semente de cada vegetal cozido
+- Receita da Maman: Bouillabaisse que recupera sanidade, limpa a memória de pratos do Warly e bloqueia todo dano por um instante
+
+[b]CAFÉ COM LEITE[/b]
+- Ordenha: ordenhe Bodes elétricos carregados e Bífalos domesticados a cada 3 dias
+- Balde Cheio: 2 leites por vez, a cada 2 dias
+- Batedeira Portátil: faz Iogurte de Frutas e Doce de Leite
+- Manteiga: 3 leites viram Manteiga
+- Queijeiro: Brie que nunca perde valor, Fondue que também alimenta quem está perto
+- Lembrança de Casa: 10% de chance por dia de um tucano trazer sementes de café; construa uma Cafeteira Portátil
+
+[b]AFINIDADE[/b] (12 habilidades e um chefe; escolha um lado)
+- Chef Lunar: Torta Lunar: por 4 minutos, os Gestalts ignoram você e o sono não pega
+- Tempero de Esplendor: +15 de dano planar, +10% de dano contra criaturas das Sombras, 25% de chance de um clarão
+- Chef das Sombras: Geleia Sombria: por 4 minutos, quem acertar você fica lento
+- Tempero de Horror: +10 de defesa planar, 10% menos dano de criaturas das Sombras e uma casca que bloqueia um golpe a cada 15 segundos
+
+Versão inicial (0.3.2). Avise se achar erros. Se a Klei lançar uma árvore oficial do Warly, esta se desliga sozinha.
 
 [h2]中文[/h2]
 粉丝制作的沃利技能树：4个分支加月亮与暗影亲和，共30个技能。
-[list]
-[*][b]旅行：[/b]更快的便携烹饪锅、更大的厨师袋、烹饪中也能收起厨具、饭盒
-[*][b]香料：[/b]每次研磨得到更多香料、更长的效果、羊角粉、调味火腿棒、一道料理两种香料
-[*][b]餐桌：[/b]更宽松的食物记忆、更多肉、队友最爱的料理、妈妈的马赛鱼汤
-[*][b]牛奶咖啡：[/b]挤奶、制作酸奶黄油和奶酪的便携搅乳器、巨嘴鸟带来的咖啡
-[*][b]亲和：[/b]新的月亮与暗影料理，以及位面香料
-[/list]
-这是早期版本（0.2），欢迎反馈问题。如果Klei推出官方沃利技能树，本技能树会自动关闭。
 
-[b]鸣谢:[/b] 大部分创意来自Klei论坛的玩家，感谢你们！下面每个主题后面列出了它启发的技能。未列出的技能为本模组原创，或出现在许多提案中而没有明确的最初作者。如果署名有误或遗漏，请留言，我会更正。
-《饥荒联机版》及沃利归Klei Entertainment所有。本模组不是官方内容。
+[b]旅行[/b]
+- 大火 I、II：便携烹饪锅只需正常时间的70%，之后为60%
+- 加固厨师袋：8个格子的厨师袋
+- 冷藏厨师袋：10个格子，保鲜效果和冰箱一样
+- 随身厨房：即使正在烹饪，也能收起便携厨具
+- 饭盒：可存放4种料理，不会变质
+- 额外一份：便携烹饪锅有20%几率多得一份料理
+
+[b]香料[/b]
+- 分量十足：每次研磨得到3份香料，而不是2份
+- 回味悠长 I、II：沃利存活时，所有人的香料延长50%，之后为一整天
+- 羊角香料：把伏特羊角研磨成羊角粉：移动速度+15%
+- 调味火腿：给火腿棒调味，每种香料给沃利不同加成
+- 双重调味：一道料理两种香料，各自持续时间减少25%
+
+[b]餐桌[/b]
+- 耐心的味蕾 I、II：沃利一天半后忘记吃过的料理，之后为一天且效果不低于一半
+- 口味手册：检查队友得知其最爱的料理；在沃利附近食用+15理智
+- 屠夫 I：沃利杀死的生物有25%几率多掉一块肉（首领除外）
+- 屠夫 II：伏特羊和皮弗娄牛额外有25%几率掉落角
+- 留种人：烹饪的每个农作物有30%几率返还种子
+- 妈妈的食谱：马赛鱼汤恢复理智、清除沃利的食物记忆，并短暂免疫伤害
+
+[b]咖啡牛奶[/b]
+- 挤奶：每3天可给带电伏特羊和驯化皮弗娄牛挤奶
+- 满桶：每次得2份奶，只需间隔2天
+- 便携搅乳器：制作水果酸奶和牛奶焦糖酱
+- 黄油：3份奶制成黄油
+- 奶酪师：效果不会降低的布里奶酪，附近的人也能受益的奶酪火锅
+- 家的回忆：每天有10%几率有巨嘴鸟带来咖啡种子；可制作便携咖啡壶
+
+[b]亲和[/b]（需12个技能并击败首领，只能选择一方）
+- 月亮厨师：月亮派：4分钟内虚影无视你，且你免疫睡眠
+- 辉煌香料：+15位面伤害，对暗影生物伤害+10%，25%几率触发月光爆发
+- 暗影厨师：暗影果冻：4分钟内攻击你的敌人会减速
+- 恐惧香料：+10位面防御，受暗影生物伤害-10%，外壳每15秒抵挡一次攻击
+
+早期版本（0.3.2），欢迎反馈问题。如果Klei推出官方沃利技能树，本技能树会自动关闭。
 
 [h2]Credits · Créditos · 鸣谢[/h2]
-[list]
-[*][url=https://kleiforums.com/forums/topic/170561-a-skill-tree-proposal-warly/]A Skill Tree Proposal: Warly[/url] — [b]Trevindo[/b]: Kitchen on the Go, Milking, Full Pail, Portable Churn, Butter, Cheesemaker, Seed Keeper | Cozinha nas Costas, Ordenha, Balde Cheio, Batedeira Portátil, Manteiga, Queijeiro, Guarda-Sementes | 随身厨房, 挤奶, 满桶, 便携搅乳器, 黄油, 奶酪师, 留种人
-[*][url=https://kleiforums.com/forums/topic/168275-the-main-pillar-of-design-of-a-warly-skilltree-a-welcoming-home/]The main pillar of design of a Warly skilltree - A welcoming home[/url] — [b]loopuleasa[/b]: High Flame I, High Flame II, Maman's Recipe | Fogo Alto I, Fogo Alto II, Receita da Maman | 大火 I, 大火 II, 妈妈的食谱
-[*][url=https://kleiforums.com/forums/topic/163145-ultimate-warly-skilltree-hear-me-out-i-have-cooked/]Ultimate Warly Skilltree - Hear me out, I have cooked[/url] — [b]loopuleasa[/b]: Book of Tastes | Caderno de Gostos | 口味手册
-[*][url=https://kleiforums.com/forums/topic/167420-warly-skill-tree-concept/]Warly Skill Tree - Concept[/url] — [b]Hyperpsychic[/b]: Extra Portion | Porção Extra | 额外一份
-[*][url=https://kleiforums.com/forums/topic/172906-warly-skill-tree-concept-2-robot-envy-edition]Warly Skill Tree Concept 2: Robot Envy Edition[/url] — [b]DegenerateFurry[/b]: Butcher I, Butcher II, Lunar Chef, Brilliant Spice, Shadow Chef | Açougueiro I, Açougueiro II, Chef Lunar, Tempero de Esplendor, Chef das Sombras | 屠夫 I, 屠夫 II, 月亮厨师, 辉煌香料, 暗影厨师
-[*][url=https://kleiforums.com/forums/topic/172736-warly-skill-tree-idea-meal-tables]Warly skill tree idea: Meal Tables[/url] — [b]blacknight7890[/b]: Cheesemaker | Queijeiro | 奶酪师
-[*][url=https://kleiforums.com/forums/topic/152855-warly-skill-tree-idea/]Warly skill tree idea[/url] — [b]JJ0264[/b]: Reinforced Pouch, Chilled Pouch | Bolsa Reforçada, Bolsa Gelada | 加固厨师袋, 冷藏厨师袋
-[*][url=https://kleiforums.com/forums/topic/170057-a-warly-mains-ideas-for-a-warly-skill-tree/]A Warly Main's Ideas For a Warly Skill Tree[/url] — [b]author unconfirmed / autor não confirmado / 作者未确认[/b]: Lunar Chef, Shadow Chef, Horrific Spice | Chef Lunar, Chef das Sombras, Tempero de Horror | 月亮厨师, 暗影厨师, 恐惧香料
-[*][url=https://kleiforums.com/forums/topic/164527-the-many-problems-with-warly-and-what-his-skill-tree-should-improve/]The many problems with Warly, and what his skill tree should improve[/url] — [b]author unconfirmed / autor não confirmado / 作者未确认[/b]: Patient Palate I, Patient Palate II, Butcher I, Butcher II, Horn Spice | Paladar Paciente I, Paladar Paciente II, Açougueiro I, Açougueiro II, Tempero de Chifre | 耐心的味蕾 I, 耐心的味蕾 II, 屠夫 I, 屠夫 II, 羊角香料
-[*][url=https://kleiforums.com/forums/topic/162770-one-warly-skill-tree-idea-a-dining-table/]One Warly Skill Tree Idea: a Dining Table[/url] — [b]author unconfirmed / autor não confirmado / 作者未确认[/b]: Cheesemaker | Queijeiro | 奶酪师
-[*][url=https://kleiforums.com/forums/topic/167493-warlys-chef-pouch-needs-to-be-better/]Warly's chef pouch needs to be better.[/url] — [b]author unconfirmed / autor não confirmado / 作者未确认[/b]: Chilled Pouch | Bolsa Gelada | 冷藏厨师袋
-[*][url=https://kleiforums.com/forums/topic/168919-warly-skill-tree-he-really-needs-a-lot-of-improvements/](WARLY SKILL TREE) - He really needs a lot of improvements....[/url] — [b]author unconfirmed / autor não confirmado / 作者未确认[/b]: Reinforced Pouch | Bolsa Reforçada | 加固厨师袋
-[*][url=https://kleiforums.com/forums/topic/149891-warlys-skill-tree-ideas/]Warly's Skill Tree Ideas[/url] — [b]author unconfirmed / autor não confirmado / 作者未确认[/b]: Seasoned Meat, Double Pinch | Carne Temperada, Pitada Dupla | 调味火腿, 双重调味
-[*][url=https://kleiforums.com/forums/topic/150993-warly-skill-tree-ideas/]Warly Skill Tree Ideas[/url] — [b]author unconfirmed / autor não confirmado / 作者未确认[/b]: Brilliant Spice, Horrific Spice | Tempero de Esplendor, Tempero de Horror | 辉煌香料, 恐惧香料
-[/list]
-[b]Klei Entertainment[/b]: Don't Starve Together, Warly, Shipwrecked, "Taste of Home"
+Ideas / Ideias / 创意 (Klei forums): Trevindo, loopuleasa, Hyperpsychic, DegenerateFurry, blacknight7890, JJ0264, Lucas Rego, Cuernito., Guille6785, PaleRaven, Skelewar. [url=https://github.com/lisboamab/fan-warly-skilltree/blob/main/CREDITS.md]CREDITS.md[/url]
+Don't Starve Together, Warly, coffee plant art (Shipwrecked): Klei Entertainment. Not official / Não oficial / 非官方
