@@ -1,7 +1,7 @@
 """Gera CREDITS.md, README.md e workshop/descricao.txt a partir de uma lista só. Uso: gerar_creditos.py <repo>"""
 import re, sys
 R = sys.argv[1]; K = 'https://kleiforums.com/forums/topic/'
-src = open(R + '/brunos-warly-skilltree/scripts/warly_st/strings.lua', encoding='utf8').read()
+src = open(R + '/fan-warly-skilltree/scripts/warly_st/strings.lua', encoding='utf8').read()
 SK = {}
 for m in re.finditer(r'(warly_\w+) = \{ \{ "([^"]+)", "([^"]+)", "([^"]+)" \},\s*\{ "([^"]+)",\s*"([^"]+)",\s*"([^"]+)" \} \}', src.split('LOCKS = {')[0]): SK[m[1]] = m.groups()[1:]
 assert len(SK) == 30, len(SK)
@@ -73,7 +73,7 @@ for l, (idioma, intro, cab, orig, fontes) in enumerate(CAB):
     for s, (ts, prec, nota) in D.items():
         md.append(f"| **{SK[s][l]}** | " + ('; '.join(f'[{T[t][1] or T[t][0]}]({T[t][2]})' for t in ts.split()) or orig) + f' | {prec} | {nota[l]} |')
     md.append('')
-open(R + '/CREDITS.md', 'w', encoding='utf8').write('\n'.join(md)); open(R + '/brunos-warly-skilltree/CREDITS.md', 'w', encoding='utf8').write('\n'.join(md))
+open(R + '/CREDITS.md', 'w', encoding='utf8').write('\n'.join(md)); open(R + '/fan-warly-skilltree/CREDITS.md', 'w', encoding='utf8').write('\n'.join(md))
 
 A = [
  ("A fan-made skill tree for Warly, with 30 skills in 4 branches plus lunar and shadow affinity.", ["[b]Travel:[/b] faster portable pot, bigger pouches, packing up your kitchen while it cooks, a Lunch Box", "[b]Spices:[/b] more spice per grind, longer effects, Horn Powder, seasoned Ham Bat, two spices on one dish", "[b]Table:[/b] softer food memory, better butchering, allies' favorite dishes, Maman's Bouillabaisse", "[b]Café au Lait:[/b] milking, a Portable Churn for yogurt, butter and Brie, and coffee brought by a toucan", "[b]Affinity:[/b] new lunar and shadow dishes, and planar spices"], "This is an early version (0.2). Please report bugs. If Klei releases an official Warly tree, this one turns itself off.", "Credits", "Most ideas here come from players on the Klei forums. Thank you! Each thread below is followed by the skills it inspired. Skills not listed were created for this mod or appear in many proposals without a clear first author. Is a credit wrong or missing? Leave a comment and I will fix it.", "Don't Starve Together and Warly belong to Klei Entertainment. This is not official content. Coffee plant art: Klei (Shipwrecked)."),

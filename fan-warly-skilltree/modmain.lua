@@ -551,6 +551,32 @@ local function casca(inst)
 end
 
 --------------------------------------------------------------------------
+-- Informa ao dono de cada personagem o tempo exato dos efeitos. O Spice Timer, mod de cliente, lê daqui.
+
+AddPrefabPostInit("player_classified", function(inst)
+    inst.warly_tempos = _G.net_string(inst.GUID, "warly_st.tempos")
+end)
+
+-- Só envia quando algo muda: o cliente faz a contagem entre um envio e outro.
+local function informar(inst)
+    local c, d = inst.player_classified, inst.components.debuffable
+    if c == nil or c.warly_tempos == nil or d == nil then return end
+    local agora, novo, velho, mudou = _G.GetTime(), {}, c._warly_fim or {}, false
+    for _, v in pairs(d.debuffs) do
+        local t = v.inst ~= nil and v.inst:IsValid() and v.inst.components.timer or nil
+        local falta = t ~= nil and (t:GetTimeLeft("buffover") or t:GetTimeLeft("regenover")) or nil
+        if falta ~= nil and falta > 0 then novo[v.inst.prefab] = agora + falta end
+    end
+    for k, v in pairs(novo) do if velho[k] == nil or math.abs(velho[k] - v) > .4 then mudou = true end end
+    for k, v in pairs(velho) do if novo[k] == nil and v - agora > .4 then mudou = true end end
+    if not mudou then return end
+    c._warly_fim, c._warly_n = novo, ((c._warly_n or 0) + 1) % 100 -- o número faz o jogo reenviar mesmo se o texto repetir
+    local p = {}
+    for k, v in pairs(novo) do table.insert(p, string.format("%s=%.1f", k, v - agora)) end
+    c.warly_tempos:set(c._warly_n.."|"..table.concat(p, ";"))
+end
+
+--------------------------------------------------------------------------
 -- Lembrança de Casa: todo dia, 10% de chance de um tucano pousar por perto e deixar sementes de café
 
 local function visita(inst)
@@ -587,6 +613,7 @@ AddPlayerPostInit(function(inst)
     casca(inst)
     inst:AddComponent("warly_cooldowns")
     inst:ListenForEvent("oneat", aocomer)
+    inst:DoPeriodicTask(.25, informar)
     if inst.prefab == "warly" then
         inst:ListenForEvent("killed", aomatar)
         inst:WatchWorldState("cycles", amanheceu)
