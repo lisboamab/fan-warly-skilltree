@@ -1,10 +1,10 @@
 """Arte original do mod (SVG -> PNG -> TEX). Uso: gerar_arte.py <pasta do mod> <pasta workshop> <temp> <chromium>"""
 import sys, io, struct, subprocess, math, random, os
-from PIL import Image
+from PIL import Image, ImageEnhance
 MOD, WS, TMP, CHROME = sys.argv[1:5]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gerar_maman import tigela
-from arte_cafe import ICONE
+from arte_cafe import ICONE, svg
+from tinta import FILTROS
 K = 4
 # ---- peças ----
 def panela(x=32, y=40, s=1): # panela de barro com alças
@@ -52,26 +52,6 @@ ICONES = {
  'warly_shadow_1': PETALAS + '<path class="k" d="M15 46c0-22 4-30 17-30s17 8 17 30c-3 5-6-1-9 2s-5 4-8 0-6 3-9 0-5 2-8-2z"/><circle class="wf" cx="25" cy="30" r="4.500"/><circle class="wf" cx="39" cy="30" r="4.500"/><circle class="kf" cx="26" cy="31" r="1.700"/><circle class="kf" cx="38" cy="31" r="1.700"/><path class="w" d="M26 40c4-3 8-3 12 0"/>',
  'warly_shadow_2': PETALAS + pote(32, 35, .95, '<path class="kf" d="M-9 11C-11 3-5 4-6-4-1-1-2 2 1 3c1-4 0-6 2-9 5 7 9 11 5 17z"/><path class="w" d="M-2 9c0-3 3-3 3-6"/>'),
 }
-# ---- itens coloridos ----
-def frasco(cor, claro): return f'<path fill="#6b4a2f" class="c" d="M20 8h24l2 11H18z"/><path fill="{cor}" class="c" d="M20 19C10 25 9 30 9 38v14c0 5 3 7 8 7h30c5 0 8-2 8-7V38c0-8-1-13-11-19z"/><path fill="{claro}" d="M15 36c0-6 2-9 6-12l3 2c-4 4-5 8-5 14z"/><path fill="#efe2c2" class="c" d="M20 36h24v14H20z"/>'
-def over(cor, claro): return f'<path fill="{cor}" class="c" d="M5 56c2-9 7-9 10-14 3-4 8-3 10 1 3 5 8 5 9 13-8 5-21 5-29 0z"/><path fill="{claro}" d="M13 48c1-3 3-4 5-4l1 2-4 4z"/><path fill="{cor}" class="c2" d="M7 40l4-2 1 4-4 1zM30 38l3 1-1 4-3-2z"/>'
-CORES = {'horn': ('#d9a93a', '#ffe9a0'), 'brilliance': ('#6cc6d8', '#dffaff'), 'horror': ('#6e2c43', '#b8566f')}
-MARCA = {'horn': '<path fill="#8a5a12" d="M35 36l-9 12h6l-3 9 10-13h-6l4-8z"/>', 'brilliance': '<path fill="#3d9ab0" d="M32 37l2 5 5 1-5 2-2 4-2-4-5-2 5-1z"/>', 'horror': '<path fill="#4d1a2c" d="M27 48c-2-5 3-4 2-9 4 2 3 5 5 5 1-2 1-3 1-5 4 5 4 6 1 9z"/>'}
-def mochila(a, b, x): return f'<path fill="none" class="c" d="M22 16c0-14 20-14 20 0"/><path fill="{a}" class="c" d="M10 18c10-6 34-6 44 0l4 32c-13 9-39 9-52 0z"/><path fill="{b}" class="c" d="M17 31h30v18H17z"/><path fill="{a}" class="c" d="M16 28h32v8H16z"/>' + x
-ITENS = {
- 'warly_bouillabaisse': '<g transform="scale(.28)">' + tigela(9) + '</g>',
- 'warly_lunepie': '<path fill="#8b98a8" class="c" d="M4 38h56l-6 14H10z"/><path fill="#cfe3e6" class="c" d="M4 38c1-18 13-25 28-25s27 7 28 25c-9 5-47 5-56 0z"/><path fill="#5fb7c4" class="c2" d="M38 18a11 11 0 1 0 4 15c-8 1-11-8-4-15z"/><path fill="#fff" d="M12 31c1-7 5-11 10-12l1 2c-5 2-7 6-8 11z"/><path fill="none" class="c2" d="M7 39l5 5 6-4 6 5 7-5 7 5 6-5 6 4 6-5"/>',
- 'warly_ickerjelly': '<path fill="#b9a98a" class="c" d="M6 48h52l-6 9H12z"/><path fill="#3a2338" class="c" d="M12 49c0-26 5-37 20-37s20 11 20 37c-5 3-7-1-11 1s-6 2-9 0-6 2-9 0-6 2-11-1z"/><path fill="#7b4c70" d="M18 40c0-13 3-20 9-23l2 2c-5 4-6 10-7 21z"/><circle fill="#f3e8d6" class="c2" cx="28" cy="32" r="4.500"/><circle fill="#f3e8d6" class="c2" cx="41" cy="30" r="3.800"/><circle cx="29" cy="33" r="1.700"/><circle cx="40" cy="31" r="1.500"/>',
- 'warly_pouch_large': mochila('#a9713f', '#d3a067', '<path fill="#e8c78c" class="c2" d="M28 33h8v7h-8z"/>'),
- 'warly_pouch_chilled': mochila('#5f87a3', '#a9cbdb', '<path fill="none" stroke="#fff" stroke-width="2.500" d="M32 37v10M27 39.500l10 5M37 39.500l-10 5"/>'),
- 'warly_lunchbox': '<path fill="none" class="c" d="M22 19V9h20v10"/><path fill="#b5452f" class="c" d="M6 20h52v13H6z"/><path fill="#d96a4b" class="c" d="M9 33h46v19c0 4-2 5-5 5H14c-3 0-5-1-5-5z"/><path fill="#e9c15e" class="c" d="M26 27h12v12H26z"/><path fill="#f09a7c" d="M13 37h9v3h-9z"/>',
- 'warly_dining_table': '<path fill="#6b472e" class="c" d="M10 38h6v22h-6zM48 38h6v22h-6z"/><path fill="#efe6d3" class="c" d="M4 26h56l1 16-8-4-7 6-7-6-7 6-7-6-7 6-7-6-8 4z"/><path fill="#c9483a" d="M11 27h7v11l-7 3zM25 27h7v16l-7-4zM39 27h7v16l-7-4zM53 27h6v12l-6-2z"/><path fill="#a8b0b3" class="c" d="M19 25c0-17 26-17 26 0z"/><circle fill="#d9dfe0" class="c2" cx="32" cy="10" r="2.500"/><path fill="#e6eced" d="M24 21c1-4 3-6 6-7v2c-2 1-3 3-4 5z"/>',
-}
-ITENS.update({k: f'<g transform="translate(1 2) scale(.28)">{f(9)}</g>' for k, f in ICONE.items()})
-for n, (a, b) in CORES.items():
-    ITENS['warly_spice_' + n] = frasco(a, b) + MARCA[n]
-    ITENS['warly_spice_' + n + '_over'] = over(a, b)
-
 CSS = '''@font-face{font-family:G;src:url(file:///mnt/c/Windows/Fonts/georgiab.ttf)}*{margin:0}body{background:%s}.o,.k{stroke:#000;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.o{fill:none}.k,.kf{fill:#000}.m{fill:none;stroke:#000;stroke-width:2.2;stroke-linecap:round}.t{fill:none;stroke:#000;stroke-width:1.4;stroke-linecap:round}.w{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round}.wf{fill:#fff}.c{stroke:#1a1210;stroke-width:3.6;stroke-linejoin:round}.c2{stroke:#1a1210;stroke-width:2;stroke-linejoin:round}'''
 def tremor(i, e, f=.05): return f'<filter id="f{i}" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="{f}" numOctaves="3" seed="{i}"/><feDisplacementMap in="SourceGraphic" scale="{e}" xChannelSelector="R" yChannelSelector="G"/></filter>'
 def foto(nome, html, w, h, fundo):
@@ -109,7 +89,12 @@ def atlas(d, nome, W, H):
 if __name__ == '__main__':
     os.makedirs(WS + '/arte', exist_ok=True)
     ic = {k: nanquim(v) for k, v in folha('icones', ICONES, '#fff').items()}
-    it = {k: v.resize((64, 64), Image.LANCZOS) for k, v in folha('itens', ITENS, 'transparent').items()}
+    n, P = len(ICONE), 256
+    im = foto('itens', f'<svg width="{8*P}" height="{-(-n//8)*P}">{FILTROS(3)}' + ''.join(svg(f, i, i%8*P, i//8*P, P) for i, f in enumerate(ICONE.values())) + '</svg>', 8 * P, -(-n//8) * P, 'transparent')
+    it = {}
+    for i, k in enumerate(ICONE): # corta a sobra e centraliza, como os ícones do jogo
+        c = im.crop((i%8*P, i//8*P, i%8*P+P, i//8*P+P)); q = c.getchannel('A').point(lambda v: 255 * (v > 40)).getbbox(); m = max(q[2]-q[0], q[3]-q[1], 175 if k.endswith('_over') else 0) + 8; x, y = (q[0]+q[2]-m)//2, (q[3]+4-m if q[3]-q[1] < m-8 else (q[1]+q[3]-m)//2)
+        c = c.crop((x, y, x+m, y+m)).resize((64, 64), Image.LANCZOS); cor = ImageEnhance.Brightness(c.convert('RGB')).enhance(1.12); cor.putalpha(c.getchannel('A')); it[k] = cor
     for sub, d in (('habilidades', ic), ('itens', it)):
         os.makedirs(f'{WS}/arte/{sub}', exist_ok=True)
         for k, v in d.items(): v.save(f'{WS}/arte/{sub}/{k}.png')

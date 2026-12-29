@@ -36,29 +36,43 @@ def el(s, ex=1., ey=1., giro=0., x=0., y=0.): # escala e gira em volta do pé
 if __name__ == '__main__':
     MOD, WS, TMP, CHROME, DADOS = sys.argv[1:6]; sys.argv = sys.argv[:5]
     import gerar_arte as A
-    P = 256; cols = 4; n = len(D.MUNDO); s = ''
-    for i, f in enumerate(D.MUNDO.values()):
-        s += f'<svg x="{i%cols*P*3}" y="{i//cols*P*3}" width="{P*3}" height="{P*3}" viewBox="-18 -18 256 256">{A.tremor(100+i, 3.5, .03)}<g filter="url(#f{100+i})">{f(5)}</g></svg>'
-    im = A.foto('cafe', f'<svg width="{cols*P*3}" height="{cols*P*3}">{s}</svg>', cols * P * 3, cols * P * 3, 'transparent').resize((1024, 1024), Image.LANCZOS)
-    im.save(WS + '/arte/cafe.png'); A.ktex(im, TMP + '/atlas-0', {'x': (0, 0, 1024, 1024)})
-    # 256 px do desenho = L unidades do jogo; o chão (222 px na célula) fica em y = base
-    TAM = {'creamery': (210, 6), 'brewer': (170, 6), 'beans': (110, 22), 'seeds': (110, 22), 'bush_empty': (270, 14), 'bush_full': (270, 14), 'bush_dead': (270, 14)}
+    from tinta import FILTROS
+    P = 256; cols = 8; n = len(D.MUNDO) + len(D.CHAPEUS); alt = 1024; mundo = {**D.MUNDO, **{k[6:]: v for k, v in D.CHAPEUS.items()}}; ordem = {'creamery_front': 'creamery', 'brewer_front': 'brewer'}
+    nomes = list(mundo); assert n <= 32
+    # um quarto de cada vez, em 3x, para o traço ficar limpo
+    im = Image.new('RGBA', (cols * P, alt))
+    for l in range(4):
+        s = ''.join(D.svg(mundo[k], nomes.index(ordem.get(k, k)), i % cols * P * 3, 0, P * 3) for i, k in enumerate(nomes) if i // cols == l)
+        im.paste(A.foto(f'cafe{l}', f'<svg width="{cols*P*3}" height="{P*3}">{FILTROS(3)}{s}</svg>', cols * P * 3, P * 3, 'transparent').resize((cols * P, P), Image.LANCZOS), (0, l * P))
+    im.save(WS + '/arte/cafe.png'); A.ktex(im, TMP + '/atlas-0', {'x': (0, 0, cols * P, alt)})
+    # 256 px do desenho = L unidades do jogo; o chão (230 px na célula) fica em y = base
+    TAM = {'beans': (130, 24), 'seeds': (130, 24), 'bush_empty': (300, 14), 'bush_full': (300, 14), 'bush_dead': (300, 14), 'lunchbox': (190, 20), 'lunchbox_open': (190, 20), 'pouch_large': (210, 20), 'pouch_chilled': (210, 20)}
+    tam = lambda k: (290, 10) if k.startswith('creamery') else (270, 10) if k.startswith('brewer') else (246, 46) if k.startswith('spice_') else (150, 14) if k.startswith('garnish_') else TAM.get(k, (200, 36))
     sim = {}
-    for i, k in enumerate(D.MUNDO):
-        L, base = TAM.get(k, (180, 34)); x, y = i % cols * P, i // cols * P; m = 1 / 1024; cy = base - (222 / P - .5) * L
-        sim[k] = [(0, 1, 0, cy, L, L, quad(0, cy, L, L, (x + 1) * m, (x + P - 1) * m, 1 - (y + 1) * m, 1 - (y + P - 1) * m))]
-    def maquina(s, topo):
-        prato = lambda e=1.: ('swap_cooked', .62 * e, 0, 0, .62 * e, 0, topo)
-        par = [[el(s)]]; pulo = lambda extra=None: [[el(s, 1 + .10 * math.sin(i / 10 * math.pi * 2) * (1 - i / 11), 1 - .12 * math.sin(i / 10 * math.pi * 2) * (1 - i / 11))][:0] + ([extra] if extra else []) + [el(s, 1 + .10 * math.sin(i / 10 * math.pi * 2) * (1 - i / 11), 1 - .12 * math.sin(i / 10 * math.pi * 2) * (1 - i / 11))] for i in range(11)]
-        loop = [[el(s, 1 + .035 * math.sin(i / 20 * math.pi * 4), 1 - .045 * math.sin(i / 20 * math.pi * 4), 2.6 * math.sin(i / 20 * math.pi * 2))] for i in range(20)]
-        entra = [[el(s, .3 + .7 * min(1, i / 7) + .12 * math.sin(min(1, i / 12) * math.pi), .2 + .8 * min(1, i / 9) + .16 * math.sin(max(0, i - 4) / 10 * math.pi))] for i in range(15)] + par
-        return {'idle_empty': par, 'cooking_pre_loop': loop, 'cooking_loop': loop, 'cooking_pst': pulo(), 'idle_full': [[prato(), el(s)]], 'hit_empty': pulo(), 'hit_cooking': pulo(), 'hit_full': pulo(prato()),
-                'place': entra, 'idle_ground': [[el(s, .62, .62)]], 'collapse': [[el(s, 1 - .38 * i / 9, 1 - .38 * i / 9 - .15 * math.sin(i / 9 * math.pi))] for i in range(10)], 'burnt_collapse': [[el(s, 1 + .3 * i / 14, max(.05, 1 - i / 14))] for i in range(15)]}
+    for i, k in enumerate(nomes):
+        L, base = tam(k); x, y = i % cols * P, i // cols * P; mx, my = 1 / (cols * P), 1 / alt; cy = base - (230 / P - .5) * L
+        q = (1, 0, cy, L, L, quad(0, cy, L, L, (x + 1) * mx, (x + P - 1) * mx, 1 - (y + 1) * my, 1 - (y + P - 1) * my))
+        if k.startswith('garnish_'): sim['spice_' + k[8:]].append((1,) + q) # o jogo usa o quadro 1 do tempero como enfeite do prato
+        else: sim[k] = [(0,) + q]
+    def maquina(s, L, bocay, vara):
+        u = L / 256; topo = 10 + (bocay - 200) * u - 14 # base do prato um pouco abaixo da boca
+        def cena(ex=1., ey=1., giro=0., tampa=0., tgiro=0., sobe=0., cheia=False, aberta=False):
+            b = el(s, ex, ey, giro); por = lambda n, dy=0., g=0.: (lambda e, m: (n, *m, e[5] + b[3] * dy, b[4] * dy))(b, (el(n, ex, ey, giro + g)[1:5]))
+            q = [por(s + '_front'), ('swap_cooked', .7 * ex, 0, 0, .7 * ey, b[3] * topo, b[4] * topo)] if cheia else [] if aberta else [por(s + '_lid', tampa, tgiro)]
+            if vara and not cheia and not aberta: q.append(por(s + '_dasher', sobe))
+            return q + [b]
+        def pulo(**k): return [cena(1 + .10 * math.sin(i / 10 * math.pi * 2) * (1 - i / 11), 1 - .12 * math.sin(i / 10 * math.pi * 2) * (1 - i / 11), tampa=0 if k else -16 * math.sin(min(1, i / 6) * math.pi), sobe=0, **k) for i in range(11)]
+        sn = lambda i, n, v: math.sin(i / n * math.pi * 2 * v)
+        loop = [cena(1 + .02 * sn(i, 24, 2), 1 - .03 * sn(i, 24, 2), 1.2 * sn(i, 24, 1), tampa=0 if vara else -5 * abs(sn(i, 24, 2)), tgiro=0 if vara else 2.5 * sn(i, 24, 2), sobe=-13 + 15 * sn(i, 24, 2)) for i in range(24)]
+        entra = [cena(.3 + .7 * min(1, i / 7) + .12 * math.sin(min(1, i / 12) * math.pi), .2 + .8 * min(1, i / 9) + .16 * math.sin(max(0, i - 4) / 10 * math.pi)) for i in range(15)] + [cena()]
+        return {'idle_empty': [cena()], 'cooking_pre_loop': loop[:12], 'cooking_loop': loop, 'cooking_pst': pulo(cheia=True), 'idle_full': [cena(cheia=True)], 'hit_empty': pulo(), 'hit_cooking': pulo(), 'hit_full': pulo(cheia=True),
+                'place': entra, 'idle_ground': [cena(.72, .72)], 'collapse': [cena(1 - .28 * i / 9, 1 - .28 * i / 9 - .15 * math.sin(i / 9 * math.pi)) for i in range(10)], 'burnt_collapse': [cena(1 + .3 * i / 14, max(.05, 1 - i / 14), aberta=True) for i in range(15)]}
     def vento(s): return [[(s, 1, 0, -.028 * math.sin(i / 60 * math.pi * 2), 1 + .012 * math.sin(i / 60 * math.pi * 2), 0, 0)] for i in range(60)]
     def mexe(s, a=.09): return [[el(s, 1 + a * math.sin(i / 12 * math.pi * 3) * (1 - i / 12), 1 - a * math.sin(i / 12 * math.pi * 3) * (1 - i / 12))] for i in range(13)]
-    bancos = {'warly_creamery': maquina('creamery', -132), 'warly_brewer': maquina('brewer', -112),
+    bancos = {'warly_creamery': maquina('creamery', 290, 64, True), 'warly_brewer': maquina('brewer', 270, 62, False),
         'warly_coffeebush': {'idle_full': vento('bush_full'), 'idle_empty': vento('bush_empty'), 'picked': mexe('bush_empty'), 'grow': mexe('bush_full', .14), 'shake': mexe('bush_full'),
             'place': [[el('bush_empty', .2 + .8 * i / 11, .1 + .9 * i / 11 + .12 * math.sin(i / 11 * math.pi))] for i in range(12)], 'dead': [[el('bush_dead')]], 'die': mexe('bush_dead')},
+        'warly_lunchbox': {'closed': mexe('lunchbox', .05), 'open': mexe('lunchbox_open', .05)}, 'warly_pouch_large': {'anim': [[el('pouch_large')]]}, 'warly_pouch_chilled': {'anim': [[el('pouch_chilled')]]},
         'warly_coffee_beans': {'idle': [[el('beans')]]}, 'warly_coffee_seeds': {'idle': [[el('seeds')]]}}
     with zipfile.ZipFile(MOD + '/anim/warly_cafe.zip', 'w', zipfile.ZIP_DEFLATED) as z:
         z.write(TMP + '/atlas-0.tex', 'atlas-0.tex'); z.writestr('build.bin', build('warly_cafe', sim)); z.writestr('anim.bin', anim(bancos))

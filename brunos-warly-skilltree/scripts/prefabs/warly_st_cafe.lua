@@ -185,13 +185,17 @@ end
 -- Pé de café: 4 colheitas e acabou. Só nasce das sementes que o tucano traz.
 
 local COLHEITAS, GRAOS = 4, 3
+-- Visual original de Shipwrecked, da Klei, se anim/coffeebush.zip estiver no mod; senão, a planta desenhada para ele.
+local SW = softresolvefilepath("anim/coffeebush.zip") ~= nil
+local PE = SW and { bank = "coffeebush", build = "coffeebush", cheio = "berriesmost", vazio = "idle", colher = "berriesmost_picked", crescer = "shake", plantar = "idle_picked", morrer = "empty_to_dead", morto = "idle_dead" }
+    or { bank = "warly_coffeebush", build = "warly_cafe", cheio = "idle_full", vazio = "idle_empty", colher = "picked", crescer = "grow", plantar = "place", morrer = "die", morto = "dead" }
 
 local function morrer(inst)
     inst:AddTag("NOCLICK")
     inst.persists = false
     inst:RemoveComponent("pickable")
-    inst.AnimState:PlayAnimation("die")
-    inst.AnimState:PushAnimation("dead", false)
+    inst.AnimState:PlayAnimation(PE.morrer)
+    inst.AnimState:PushAnimation(PE.morto, false)
     inst:DoTaskInTime(4, ErodeAway)
 end
 
@@ -205,9 +209,9 @@ local function Pe()
     inst:SetDeploySmartRadius(DEPLOYSPACING_RADIUS[DEPLOYSPACING.DEFAULT] / 2)
     inst:AddTag("bush")
     inst:AddTag("plant")
-    inst.AnimState:SetBank("warly_coffeebush")
-    inst.AnimState:SetBuild("warly_cafe")
-    inst.AnimState:PlayAnimation("idle_empty", true)
+    inst.AnimState:SetBank(PE.bank)
+    inst.AnimState:SetBuild(PE.build)
+    inst.AnimState:PlayAnimation(PE.vazio, true)
     inst.entity:SetPristine()
     if not TheWorld.ismastersim then return inst end
 
@@ -216,11 +220,11 @@ local function Pe()
     local p = inst.components.pickable
     p.picksound = "dontstarve/wilson/harvest_berries"
     p:SetUp("warly_coffee_beans", TUNING.TOTAL_DAY_TIME * 4, GRAOS)
-    p.makefullfn = function(i) i.AnimState:PlayAnimation("idle_full", true) end
-    p.makeemptyfn = function(i) i.AnimState:PlayAnimation("idle_empty", true) end
+    p.makefullfn = function(i) i.AnimState:PlayAnimation(PE.cheio, true) end
+    p.makeemptyfn = function(i) i.AnimState:PlayAnimation(PE.vazio, true) end
     p.onregenfn = function(i)
-        i.AnimState:PlayAnimation("grow")
-        i.AnimState:PushAnimation("idle_full", true)
+        i.AnimState:PlayAnimation(PE.crescer)
+        i.AnimState:PushAnimation(PE.cheio, true)
     end
     p.onpickedfn = function(i)
         i.warly_colheitas = i.warly_colheitas + 1
@@ -228,8 +232,8 @@ local function Pe()
             i:DoTaskInTime(0, morrer)
             return
         end
-        i.AnimState:PlayAnimation("picked")
-        i.AnimState:PushAnimation("idle_empty", true)
+        i.AnimState:PlayAnimation(PE.colher)
+        i.AnimState:PushAnimation(PE.vazio, true)
     end
     p:MakeEmpty()
 
@@ -302,8 +306,8 @@ local function sementes(inst)
     inst.components.deployable.ondeploy = function(i, pt, quem)
         local pe = SpawnPrefab("warly_coffeebush")
         pe.Transform:SetPosition(pt:Get())
-        pe.AnimState:PlayAnimation("place")
-        pe.AnimState:PushAnimation("idle_empty", true)
+        pe.AnimState:PlayAnimation(PE.plantar)
+        pe.AnimState:PushAnimation(PE.vazio, true)
         i.components.stackable:Get():Remove()
         if quem ~= nil and quem.SoundEmitter ~= nil then quem.SoundEmitter:PlaySound("dontstarve/common/plant") end
     end
@@ -327,7 +331,7 @@ local r = {}
 local function por(...) for _, v in ipairs({ ... }) do table.insert(r, v) end end
 por(Estacao("warly_creamery", "dontstarve/common/cookingpot_rattle"))
 por(Estacao("warly_brewer", "dontstarve/common/cookingpot"))
-por(Prefab("warly_coffeebush", Pe, ARTE, { "warly_coffee_beans", "twigs" }), Item("warly_coffee_beans", graos), Item("warly_coffee_seeds", sementes))
-por(MakePlacer("warly_coffee_seeds_placer", "warly_coffeebush", "warly_cafe", "idle_empty"))
+por(Prefab("warly_coffeebush", Pe, SW and { Asset("ANIM", "anim/coffeebush.zip"), ARTE[1] } or ARTE, { "warly_coffee_beans", "twigs" }), Item("warly_coffee_beans", graos), Item("warly_coffee_seeds", sementes))
+por(MakePlacer("warly_coffee_seeds_placer", PE.bank, PE.build, PE.vazio))
 por(Prefab("warly_toucan", Tucano, { Asset("ANIM", "anim/crow.zip"), Asset("ANIM", "anim/warly_toucan_build.zip"), ARTE[2], ARTE[3] }, { "crow", "warly_coffee_seeds" }))
 return unpack(r)

@@ -11,7 +11,7 @@ local function Fazer(data)
     local assets = { Asset("ANIM", "anim/cook_pot_food.zip"), Asset("ATLAS", ATLAS), Asset("IMAGE", "images/warly_st_items.tex") }
     if data.overridebuild ~= nil then table.insert(assets, Asset("ANIM", "anim/"..data.overridebuild..".zip")) end
     if tempero ~= nil then
-        table.insert(assets, Asset("ANIM", "anim/spices.zip"))
+        table.insert(assets, Asset("ANIM", novo ~= nil and "anim/warly_cafe.zip" or "anim/spices.zip"))
         table.insert(assets, Asset("ANIM", "anim/plate_food.zip"))
     end
 
@@ -28,8 +28,7 @@ local function Fazer(data)
         if tempero ~= nil then
             inst.AnimState:SetBuild("plate_food")
             inst.AnimState:SetBank("plate_food")
-            inst.AnimState:OverrideSymbol("swap_garnish", "spices", novo ~= nil and "spice_salt" or tempero)
-            if novo ~= nil then inst.AnimState:SetSymbolMultColour("swap_garnish", novo.cor[1], novo.cor[2], novo.cor[3], 1) end
+            inst.AnimState:OverrideSymbol("swap_garnish", novo ~= nil and "warly_cafe" or "spices", novo ~= nil and string.sub(tempero, 7) or tempero)
             inst:AddTag("spicedfood")
             local img = data.basename..".tex"
             inst.inv_image_bg = { image = img, atlas = GetInventoryItemAtlas(img) }

@@ -8,9 +8,9 @@ local F = { todos = {}, pratos = {}, novos_temperos = {} }
 
 -- cor do enfeite: os temperos novos usam o desenho do sal, com outra cor
 F.TEMPEROS = {
-    warly_spice_horn       = { buff = "buff_warly_horn", cor = { 1, .85, .35 } },
-    warly_spice_brilliance = { buff = "buff_warly_brilliance", cor = { .55, .95, 1 } },
-    warly_spice_horror     = { buff = "buff_warly_horror", cor = { .45, .2, .3 } },
+    warly_spice_horn       = { buff = "buff_warly_horn" },
+    warly_spice_brilliance = { buff = "buff_warly_brilliance" },
+    warly_spice_horror     = { buff = "buff_warly_horror" },
 }
 -- efeito de cada tempero, inclusive os do jogo (usado por Pitada Dupla e Sabor que Fica)
 F.BUFFS = {
@@ -48,13 +48,13 @@ F.pratos.warly_bouillabaisse = {
 F.pratos.warly_lunepie = {
     test = function(_, names) return U.ChefHas("warly_lunar_1") and tem(names, "plantmeat") and names.moon_tree_blossom and names.rock_avocado_fruit_ripe end,
     priority = 40, foodtype = FOODTYPE.VEGGIE, health = 20, hunger = 37.5, sanity = 15, cooktime = 2, perishtime = TUNING.PERISH_MED,
-    molde = base.dragonpie, cor = { .65, .9, 1 }, prefabs = { "buff_warly_lunepie" },
+    molde = base.dragonpie, cor = { 1, 1, 1 }, build = "warly_cafe", simbolo = "warly_lunepie", prefabs = { "buff_warly_lunepie" },
     oneatenfn = function(_, eater) eater:AddDebuff("buff_warly_lunepie", "buff_warly_lunepie") end,
 }
 F.pratos.warly_ickerjelly = {
     test = function(_, names, tags) return U.ChefHas("warly_shadow_1") and names.nightmarefuel and (tags.fruit or 0) > 0 and (tags.sweetener or 0) > 0 and not tags.meat end,
     priority = 40, foodtype = FOODTYPE.GOODIES, health = 3, hunger = 37.5, sanity = -10, cooktime = 2, perishtime = TUNING.PERISH_MED,
-    molde = chef.voltgoatjelly, cor = { .35, .25, .35 }, prefabs = { "buff_warly_ickerjelly" },
+    molde = chef.voltgoatjelly, cor = { 1, 1, 1 }, build = "warly_cafe", simbolo = "warly_ickerjelly", prefabs = { "buff_warly_ickerjelly" },
     oneatenfn = function(_, eater) eater:AddDebuff("buff_warly_ickerjelly", "buff_warly_ickerjelly") end,
 }
 --------------------------------------------------------------------------

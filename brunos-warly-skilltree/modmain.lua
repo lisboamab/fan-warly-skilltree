@@ -203,9 +203,7 @@ AddPrefabPostInit("portablespicer", function(inst)
             antes(i, ...)
             local rec = s.product ~= nil and cooking.GetRecipe(i.prefab, s.product) or nil
             local novo = rec ~= nil and rec.spice ~= nil and F.TEMPEROS[string.lower(rec.spice)] or nil
-            if novo ~= nil then i.AnimState:OverrideSymbol("swap_garnish", "spices", "spice_salt") end
-            local c = novo ~= nil and novo.cor or { 1, 1, 1 }
-            i.AnimState:SetSymbolMultColour("swap_garnish", c[1], c[2], c[3], 1)
+            if novo ~= nil then i.AnimState:OverrideSymbol("swap_garnish", "warly_cafe", string.lower(string.sub(rec.spice, 7))) end
         end
     end
 end)
