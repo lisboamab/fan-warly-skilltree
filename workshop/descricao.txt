@@ -1,0 +1,63 @@
+[h1]Bruno's Warly Skill Tree[/h1]
+[b]English · Português · 中文[/b]
+
+[h2]English[/h2]
+A fan-made skill tree for Warly, with 30 skills in 4 branches plus lunar and shadow affinity.
+[list]
+[*][b]Travel:[/b] faster portable pot, bigger pouches, packing up your kitchen while it cooks, a Lunch Box
+[*][b]Spices:[/b] more spice per grind, longer effects, Horn Powder, seasoned Ham Bat, two spices on one dish
+[*][b]Table:[/b] softer food memory, better butchering, allies' favorite dishes, Maman's Bouillabaisse
+[*][b]Café au Lait:[/b] milking, a Portable Churn for yogurt, butter and Brie, and coffee brought by a toucan
+[*][b]Affinity:[/b] new lunar and shadow dishes, and planar spices
+[/list]
+This is an early version (0.2). Please report bugs. If Klei releases an official Warly tree, this one turns itself off.
+
+[b]Credits:[/b] Most ideas here come from players on the Klei forums. Thank you! Each thread below is followed by the skills it inspired. Skills not listed were created for this mod or appear in many proposals without a clear first author. Is a credit wrong or missing? Leave a comment and I will fix it.
+Don't Starve Together and Warly belong to Klei Entertainment. This is not official content.
+
+[h2]Português[/h2]
+Uma árvore de habilidades de fã para o Warly, com 30 habilidades em 4 ramos, mais a afinidade lunar e sombria.
+[list]
+[*][b]Viagem:[/b] panela portátil mais rápida, bolsas maiores, recolher a cozinha com a comida no fogo e uma Marmita
+[*][b]Temperos:[/b] mais tempero por moagem, efeitos mais longos, Pó de Chifre, Taco de presunto temperado e dois temperos no mesmo prato
+[*][b]Mesa:[/b] memória de pratos mais leve, mais carne, pratos favoritos dos aliados e a Bouillabaisse da Maman
+[*][b]Café com Leite:[/b] ordenha, Batedeira Portátil para iogurte, manteiga e Brie, e café trazido por um tucano
+[*][b]Afinidade:[/b] pratos lunares e sombrios, e temperos planares
+[/list]
+Esta é uma versão inicial (0.2). Avise se achar erros. Se a Klei lançar uma árvore oficial do Warly, esta se desliga sozinha.
+
+[b]Créditos:[/b] A maior parte das ideias veio de jogadores no fórum da Klei. Obrigado! Cada tópico abaixo vem seguido das habilidades que inspirou. As que não aparecem na lista foram criadas para este mod ou estão em muitas propostas, sem um primeiro autor claro. Algum crédito está errado ou faltando? Comente e eu corrijo.
+Don't Starve Together e Warly pertencem à Klei Entertainment. Este não é um conteúdo oficial.
+
+[h2]中文[/h2]
+粉丝制作的沃利技能树：4个分支加月亮与暗影亲和，共30个技能。
+[list]
+[*][b]旅行：[/b]更快的便携烹饪锅、更大的厨师袋、烹饪中也能收起厨具、饭盒
+[*][b]香料：[/b]每次研磨得到更多香料、更长的效果、羊角粉、调味火腿棒、一道料理两种香料
+[*][b]餐桌：[/b]更宽松的食物记忆、更多肉、队友最爱的料理、妈妈的马赛鱼汤
+[*][b]牛奶咖啡：[/b]挤奶、制作酸奶黄油和奶酪的便携搅乳器、巨嘴鸟带来的咖啡
+[*][b]亲和：[/b]新的月亮与暗影料理，以及位面香料
+[/list]
+这是早期版本（0.2），欢迎反馈问题。如果Klei推出官方沃利技能树，本技能树会自动关闭。
+
+[b]鸣谢:[/b] 大部分创意来自Klei论坛的玩家，感谢你们！下面每个主题后面列出了它启发的技能。未列出的技能为本模组原创，或出现在许多提案中而没有明确的最初作者。如果署名有误或遗漏，请留言，我会更正。
+《饥荒联机版》及沃利归Klei Entertainment所有。本模组不是官方内容。
+
+[h2]Credits · Créditos · 鸣谢[/h2]
+[list]
+[*][url=https://kleiforums.com/forums/topic/170561-a-skill-tree-proposal-warly/]A Skill Tree Proposal: Warly[/url] — [b]Trevindo[/b]: Kitchen on the Go, Milking, Full Pail, Portable Churn, Butter, Cheesemaker, Seed Keeper | Cozinha nas Costas, Ordenha, Balde Cheio, Batedeira Portátil, Manteiga, Queijeiro, Guarda-Sementes | 随身厨房, 挤奶, 满桶, 便携搅乳器, 黄油, 奶酪师, 留种人
+[*][url=https://kleiforums.com/forums/topic/168275-the-main-pillar-of-design-of-a-warly-skilltree-a-welcoming-home/]The main pillar of design of a Warly skilltree - A welcoming home[/url] — [b]loopuleasa[/b]: High Flame I, High Flame II, Maman's Recipe | Fogo Alto I, Fogo Alto II, Receita da Maman | 大火 I, 大火 II, 妈妈的食谱
+[*][url=https://kleiforums.com/forums/topic/163145-ultimate-warly-skilltree-hear-me-out-i-have-cooked/]Ultimate Warly Skilltree - Hear me out, I have cooked[/url] — [b]loopuleasa[/b]: Book of Tastes | Caderno de Gostos | 口味手册
+[*][url=https://kleiforums.com/forums/topic/167420-warly-skill-tree-concept/]Warly Skill Tree - Concept[/url] — [b]Hyperpsychic[/b]: Extra Portion | Porção Extra | 额外一份
+[*][url=https://kleiforums.com/forums/topic/172906-warly-skill-tree-concept-2-robot-envy-edition]Warly Skill Tree Concept 2: Robot Envy Edition[/url] — [b]DegenerateFurry[/b]: Butcher I, Butcher II, Lunar Chef, Brilliant Spice, Shadow Chef | Açougueiro I, Açougueiro II, Chef Lunar, Tempero de Esplendor, Chef das Sombras | 屠夫 I, 屠夫 II, 月亮厨师, 辉煌香料, 暗影厨师
+[*][url=https://kleiforums.com/forums/topic/172736-warly-skill-tree-idea-meal-tables]Warly skill tree idea: Meal Tables[/url] — [b]blacknight7890[/b]: Cheesemaker | Queijeiro | 奶酪师
+[*][url=https://kleiforums.com/forums/topic/152855-warly-skill-tree-idea/]Warly skill tree idea[/url] — [b]JJ0264[/b]: Reinforced Pouch, Chilled Pouch | Bolsa Reforçada, Bolsa Gelada | 加固厨师袋, 冷藏厨师袋
+[*][url=https://kleiforums.com/forums/topic/170057-a-warly-mains-ideas-for-a-warly-skill-tree/]A Warly Main's Ideas For a Warly Skill Tree[/url] — [b]author unconfirmed / autor não confirmado / 作者未确认[/b]: Lunar Chef, Shadow Chef, Horrific Spice | Chef Lunar, Chef das Sombras, Tempero de Horror | 月亮厨师, 暗影厨师, 恐惧香料
+[*][url=https://kleiforums.com/forums/topic/164527-the-many-problems-with-warly-and-what-his-skill-tree-should-improve/]The many problems with Warly, and what his skill tree should improve[/url] — [b]author unconfirmed / autor não confirmado / 作者未确认[/b]: Patient Palate I, Patient Palate II, Butcher I, Butcher II, Horn Spice | Paladar Paciente I, Paladar Paciente II, Açougueiro I, Açougueiro II, Tempero de Chifre | 耐心的味蕾 I, 耐心的味蕾 II, 屠夫 I, 屠夫 II, 羊角香料
+[*][url=https://kleiforums.com/forums/topic/162770-one-warly-skill-tree-idea-a-dining-table/]One Warly Skill Tree Idea: a Dining Table[/url] — [b]author unconfirmed / autor não confirmado / 作者未确认[/b]: Cheesemaker | Queijeiro | 奶酪师
+[*][url=https://kleiforums.com/forums/topic/167493-warlys-chef-pouch-needs-to-be-better/]Warly's chef pouch needs to be better.[/url] — [b]author unconfirmed / autor não confirmado / 作者未确认[/b]: Chilled Pouch | Bolsa Gelada | 冷藏厨师袋
+[*][url=https://kleiforums.com/forums/topic/168919-warly-skill-tree-he-really-needs-a-lot-of-improvements/](WARLY SKILL TREE) - He really needs a lot of improvements....[/url] — [b]author unconfirmed / autor não confirmado / 作者未确认[/b]: Reinforced Pouch | Bolsa Reforçada | 加固厨师袋
+[*][url=https://kleiforums.com/forums/topic/149891-warlys-skill-tree-ideas/]Warly's Skill Tree Ideas[/url] — [b]author unconfirmed / autor não confirmado / 作者未确认[/b]: Seasoned Meat, Double Pinch | Carne Temperada, Pitada Dupla | 调味火腿, 双重调味
+[*][url=https://kleiforums.com/forums/topic/150993-warly-skill-tree-ideas/]Warly Skill Tree Ideas[/url] — [b]author unconfirmed / autor não confirmado / 作者未确认[/b]: Brilliant Spice, Horrific Spice | Tempero de Esplendor, Tempero de Horror | 辉煌香料, 恐惧香料
+[/list]
+[b]Klei Entertainment[/b]: Don't Starve Together, Warly, Shipwrecked, "Taste of Home"
