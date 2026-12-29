@@ -1,3 +1,5 @@
+[url=https://kleiforums.com/forums/topic/174491-mod/]Klei Forum[/url] | [url=https://github.com/lisboamab/fan-warly-skilltree]GitHub[/url]
+
 [h2]English[/h2]
 A fan-made skill tree for Warly, with 30 skills in 4 branches plus lunar and shadow affinity.
 
@@ -125,5 +127,5 @@ Versão inicial (0.3.2). Avise se achar erros. Se a Klei lançar uma árvore ofi
 早期版本（0.3.2），欢迎反馈问题。如果Klei推出官方沃利技能树，本技能树会自动关闭。
 
 [h2]Credits · Créditos · 鸣谢[/h2]
-Ideas / Ideias / 创意 (Klei forums): Trevindo, loopuleasa, Hyperpsychic, DegenerateFurry, blacknight7890, JJ0264, Lucas Rego, Cuernito., Guille6785, PaleRaven, Skelewar. [url=https://github.com/lisboamab/fan-warly-skilltree/blob/main/CREDITS.md]CREDITS.md[/url]
+Ideas / Ideias / 创意: Trevindo, loopuleasa, Hyperpsychic, DegenerateFurry, blacknight7890, JJ0264, Lucas Rego, Cuernito., Guille6785, PaleRaven, Skelewar. [url=https://github.com/lisboamab/fan-warly-skilltree/blob/main/CREDITS.md]CREDITS.md[/url]
 Don't Starve Together, Warly, coffee plant art (Shipwrecked): Klei Entertainment. Not official / Não oficial / 非官方
