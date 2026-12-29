@@ -62,7 +62,7 @@ local function Estacao(nome, som)
         inst:AddTag("stewer")
         inst.AnimState:SetBank(nome)
         inst.AnimState:SetBuild("warly_cafe")
-        inst.AnimState:PlayAnimation("idle_empty")
+        inst.AnimState:PlayAnimation("idle_empty", true)
         inst:SetPrefabNameOverride(nome.."_item")
         inst.entity:SetPristine()
         if not TheWorld.ismastersim then return inst end
@@ -75,16 +75,16 @@ local function Estacao(nome, som)
         s.ondonecooking = function(i)
             if queimada(i) then return end
             i.AnimState:PlayAnimation("cooking_pst")
-            i.AnimState:PushAnimation("idle_full", false)
+            i.AnimState:PushAnimation("idle_full", true)
             mostrar(i)
             parar(i)
             i.SoundEmitter:PlaySound("dontstarve/common/cookingpot_finish")
             i.Light:Enable(false)
         end
-        s.oncontinuedone = function(i) if not queimada(i) then i.AnimState:PlayAnimation("idle_full") mostrar(i) end end
+        s.oncontinuedone = function(i) if not queimada(i) then i.AnimState:PlayAnimation("idle_full", true) mostrar(i) end end
         s.onharvest = function(i)
             if queimada(i) then return end
-            i.AnimState:PlayAnimation("idle_empty")
+            i.AnimState:PlayAnimation("idle_empty", true)
             i.SoundEmitter:PlaySound("dontstarve/common/cookingpot_close")
         end
         s.onspoil = function(i) if not queimada(i) then s.product = s.spoiledproduct mostrar(i) end end
@@ -113,7 +113,7 @@ local function Estacao(nome, som)
             else
                 local cheia = s:IsDone()
                 i.AnimState:PlayAnimation(cheia and "hit_full" or "hit_empty")
-                i.AnimState:PushAnimation(cheia and "idle_full" or "idle_empty", false)
+                i.AnimState:PushAnimation(cheia and "idle_full" or "idle_empty", true)
                 c:Close()
             end
         end)
@@ -164,7 +164,7 @@ local function Estacao(nome, som)
             e.Physics:Teleport(pt.x, 0, pt.z)
             e.Physics:SetCollides(true)
             e.AnimState:PlayAnimation("place")
-            e.AnimState:PushAnimation("idle_empty", false)
+            e.AnimState:PushAnimation("idle_empty", true)
             e.SoundEmitter:PlaySound("dontstarve/common/together/portable/cookpot/place")
             i:Remove()
             PreventCharacterCollisionsWithPlacedObjects(e)

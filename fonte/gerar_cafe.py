@@ -37,7 +37,7 @@ if __name__ == '__main__':
     MOD, WS, TMP, CHROME, DADOS = sys.argv[1:6]; sys.argv = sys.argv[:5]
     import gerar_arte as A
     from tinta import FILTROS
-    P = 256; cols = 8; n = len(D.MUNDO) + len(D.CHAPEUS); alt = 1024; mundo = {**D.MUNDO, **{k[6:]: v for k, v in D.CHAPEUS.items()}}; ordem = {'creamery_front': 'creamery', 'brewer_front': 'brewer'}
+    P = 256; cols = 8; n = len(D.MUNDO) + len(D.CHAPEUS) + 1; alt = 1024; mundo = {**D.MUNDO, **{k[6:]: v for k, v in D.CHAPEUS.items()}, 'fx': D.efeitos}; ordem = {'creamery_front': 'creamery', 'brewer_front': 'brewer'}
     nomes = list(mundo); assert n <= 32
     # um quarto de cada vez, em 3x, para o traço ficar limpo
     im = Image.new('RGBA', (cols * P, alt))
@@ -54,19 +54,76 @@ if __name__ == '__main__':
         q = (1, 0, cy, L, L, quad(0, cy, L, L, (x + 1) * mx, (x + P - 1) * mx, 1 - (y + 1) * my, 1 - (y + P - 1) * my))
         if k.startswith('garnish_'): sim['spice_' + k[8:]].append((1,) + q) # o jogo usa o quadro 1 do tempero como enfeite do prato
         else: sim[k] = [(0,) + q]
+    fx = sim.pop('fx'); ix, iy = nomes.index('fx') % cols * P, nomes.index('fx') // cols * P
+    for n, dx, dy, base in (('fx_vapor', 0, 0, 0), ('fx_chama_a', 128, 0, 34), ('fx_chama_b', 0, 128, 34), ('fx_gota', 128, 128, 0)): # chamas crescem a partir do pé
+        sim[n] = [(0, 1, 0, -base, 128, 128, quad(0, -base, 128, 128, (ix+dx+1)*mx, (ix+dx+127)*mx, 1-(iy+dy+1)*my, 1-(iy+dy+127)*my))]
+    pi = math.pi; seno = lambda t: math.sin(t * 2 * pi)
     def maquina(s, L, bocay, vara):
         u = L / 256; topo = 10 + (bocay - 200) * u - 14 # base do prato um pouco abaixo da boca
-        def cena(ex=1., ey=1., giro=0., tampa=0., tgiro=0., sobe=0., cheia=False, aberta=False):
-            b = el(s, ex, ey, giro); por = lambda n, dy=0., g=0.: (lambda e, m: (n, *m, e[5] + b[3] * dy, b[4] * dy))(b, (el(n, ex, ey, giro + g)[1:5]))
-            q = [por(s + '_front'), ('swap_cooked', .7 * ex, 0, 0, .7 * ey, b[3] * topo, b[4] * topo)] if cheia else [] if aberta else [por(s + '_lid', tampa, tgiro)]
-            if vara and not cheia and not aberta: q.append(por(s + '_dasher', sobe))
-            return q + [b]
-        def pulo(**k): return [cena(1 + .10 * math.sin(i / 10 * math.pi * 2) * (1 - i / 11), 1 - .12 * math.sin(i / 10 * math.pi * 2) * (1 - i / 11), tampa=0 if k else -16 * math.sin(min(1, i / 6) * math.pi), sobe=0, **k) for i in range(11)]
-        sn = lambda i, n, v: math.sin(i / n * math.pi * 2 * v)
-        loop = [cena(1 + .02 * sn(i, 24, 2), 1 - .03 * sn(i, 24, 2), 1.2 * sn(i, 24, 1), tampa=0 if vara else -5 * abs(sn(i, 24, 2)), tgiro=0 if vara else 2.5 * sn(i, 24, 2), sobe=-13 + 15 * sn(i, 24, 2)) for i in range(24)]
-        entra = [cena(.3 + .7 * min(1, i / 7) + .12 * math.sin(min(1, i / 12) * math.pi), .2 + .8 * min(1, i / 9) + .16 * math.sin(max(0, i - 4) / 10 * math.pi)) for i in range(15)] + [cena()]
-        return {'idle_empty': [cena()], 'cooking_pre_loop': loop[:12], 'cooking_loop': loop, 'cooking_pst': pulo(cheia=True), 'idle_full': [cena(cheia=True)], 'hit_empty': pulo(), 'hit_cooking': pulo(), 'hit_full': pulo(cheia=True),
-                'place': entra, 'idle_ground': [cena(.72, .72)], 'collapse': [cena(1 - .28 * i / 9, 1 - .28 * i / 9 - .15 * math.sin(i / 9 * math.pi)) for i in range(10)], 'burnt_collapse': [cena(1 + .3 * i / 14, max(.05, 1 - i / 14), aberta=True) for i in range(15)]}
+        X = lambda x: (x - 110) * u
+        Y = lambda y: 10 + (y - 200) * u
+        def cena(ex=1., ey=1., giro=0., tampa=0., tgiro=0., sobe=0., vgiro=0., nata=0., prato=0., frente=(), atras=()):
+            b = el(s, ex, ey, giro)
+            def por(n, dy=0., g=0.): e = el(n, ex, ey, giro + g); return (n, *e[1:5], b[3] * dy, b[4] * dy)
+            def solto(n, x, y, kx, ky=None, g=0.): # peça pequena presa ao corpo
+                e = el(n, kx, kx if ky is None else ky, g); return (n, *e[1:5], b[1] * x + b[3] * y, b[2] * x + b[4] * y)
+            q = [solto(*f) for f in frente]
+            if prato: q += [por(s + '_front'), ('swap_cooked', .7 * ex * prato, 0, 0, .7 * ey * prato, b[3] * topo, b[4] * topo)]
+            else:
+                q.append(por(s + '_lid', tampa, tgiro))
+                if nata: e = el('', ex, ey * nata, giro); q.append((s + '_milk', *e[1:5], b[3] * Y(52) * (1 - nata), b[4] * Y(52) * (1 - nata)))
+                if vara: q += [por(s + '_front'), por(s + '_dasher', sobe, vgiro)]
+            return q + [b] + [solto(*f) for f in atras]
+        def vapor(t, x, y, k=1., alto=90, vento=14): # nasce fino, cresce, sobe e some
+            t %= 1; z = k * math.sin(min(1, t * 1.25) * pi) ** .7 if t < .8 else 0
+            return [('fx_vapor', x + vento * t * 2 + 6 * seno(t * 1.5), y - alto * t, max(.01, z * (.42 + .22 * t)) * (-1 if vento < 0 else 1), max(.01, z * (.5 + .4 * t)), 14 * seno(t))] if z > .02 else []
+        def fogo(i, k): # duas chamas trocando de forma
+            r = []
+            for x, f in ((-24, 0), (22, 3)): r.append(('fx_chama_' + 'ab'[((i + f) // 5) % 2], x, Y(196), .42 * k * (1 + .10 * seno((i + f) / 12)), .52 * k * (1 + .22 * seno((i + f * 2) / 8)), 5 * seno((i + f) / 16)))
+            return r
+        def labareda(i): # preparo: fogo lambendo o ferro
+            r = []
+            for x, f, k in ((-40, 0, .40), (34, 4, .44), (-6, 8, .36)): r.append(('fx_chama_' + 'ab'[((i + f) // 4) % 2], x, Y(200), k * (1 + .10 * seno((i + f) / 12)), k * 1.35 * (1 + .20 * seno((i + f * 2) / 8)), 6 * seno((i + f) / 16)))
+            return r
+        def gotas(t, forca=1.): # leite espirrando da boca
+            r = []
+            if 0 < t < 1:
+                for vx, vy, k in ((-78, 118, .30), (-46, 160, .24), (-18, 186, .18), (30, 176, .22), (58, 138, .28), (88, 104, .20)):
+                    x, y = vx * t * forca, Y(56) - vy * 1.6 * t * forca + 300 * t * t * forca
+                    r.append(('fx_gota', x, y, k * min(1, (1 - t) * 3), None, math.degrees(math.atan2(-vx, vy * 1.6 - 600 * t)) if t < .45 else (18 if vx > 0 else -18)))
+            return r
+        amola = lambda i, a=.10: (1 + a * seno(i / 10) * (1 - i / 11), 1 - a * 1.2 * seno(i / 10) * (1 - i / 11))
+        def bate(i, **k): return cena(*amola(i), tampa=0 if k else -16 * math.sin(min(1, i / 6) * pi), **k)
+        if vara:
+            def parada(i): # 96 quadros: o bastão respira e uma gota escorre do pescoço
+                t = max(0, (i - 30) / 46); g = [('fx_gota', X(146), Y(66) + 74 * t * t, .17 * min(1, t * 6) * min(1, (1 - t) * 6))] if 0 < t < 1 else []
+                return cena(1 + .006 * seno(i / 48), 1 - .008 * seno(i / 48), sobe=-5 - 5 * seno(i / 48), vgiro=1.2 * seno(i / 96), frente=g)
+            def forca(i): # 20 quadros por batida: sobe devagar, desce de uma vez
+                q = i % 20; alto = -52 * (math.sin(q / 13 * pi / 2) if q <= 13 else max(0, 1 - ((q - 13) / 3) ** 2) if q < 16 else 0) + (6 if q in (16, 17) else 0)
+                imp = math.sin((q - 16) / 4 * pi) if q >= 16 else 0; sobra = max(0, 1 - q / 5) * seno(q / 5) if q < 5 else 0
+                puxa = .035 * math.sin(min(1, q / 13) * pi) if q < 14 else 0; l = 1 if i < 20 else -1
+                t = (q - 16) / 17 if q >= 16 else (q + 4) / 17
+                return cena(1 - puxa + .10 * imp - .03 * sobra, 1 + puxa - .12 * imp + .04 * sobra, l * (1.8 * math.sin(min(1, q / 13) * pi) if q < 14 else 0), tampa=-9 * max(0, sobra) - (5 if q == 18 else 0), tgiro=l * 5 * sobra, sobe=alto, vgiro=l * 1.5 * math.sin(min(1, q / 16) * pi), nata=.85 + .35 * imp + .12 * sobra, frente=gotas(t))
+            loop = [forca(i) for i in range(40)]; idle = [parada(i) for i in range(96)]
+            cheio = [cena(prato=1 + .012 * seno(i / 60)) for i in range(60)]
+            fim = lambda i: gotas((i + 1) / 16, 1.15)
+        else:
+            def parada(i): return cena(frente=vapor(i / 96, X(27), Y(56), .55, 70) + vapor(i / 96 + .5, X(27), Y(56), .42, 60), atras=fogo(i, .5))
+            def forca(i): # 48 quadros: ferve, treme e a tampa salta
+                q = i % 24; salto = math.sin(q / 7 * pi) if q < 7 else .45 * math.sin((q - 7) / 5 * pi) if q < 12 else .25 * abs(seno(q / 6)); l = 1 if i < 24 else -1
+                v = []
+                for k in range(4): v += vapor(i / 24 + k / 4, X(27), Y(56), 1.45, 120, -18)
+                for d in (-1, 1): v += vapor((q - 1) / 24 if q else 0, d * 34, Y(54), .7, 60, d * 26)
+                inch = .03 * seno(i / 12)
+                return cena(1 + inch + (.03 if q < 2 else 0), 1 - inch * 1.2 - (.05 if q < 2 else 0), 1.3 * seno(i / 6), tampa=-24 * salto, tgiro=l * 11 * salto * math.cos(q / 7 * pi), frente=labareda(i) + v, atras=fogo(i, 1.))
+            loop = [forca(i) for i in range(48)]; idle = [parada(i) for i in range(96)]
+            cheio = [cena(prato=1, frente=vapor(i / 96, X(27), Y(56), .6, 70) + vapor(i / 96 + .5, X(27), Y(56), .45, 60), atras=fogo(i, .5)) for i in range(96)]
+            fim = lambda i: sum((vapor((i + 2) / 20 - a, d, Y(60), 1.1, 110, d * .5) for a, d in ((0, -34), (.08, 0), (0, 36)) if (i + 2) / 20 > a), []) if i < 18 else []
+        entra = [cena(.3 + .7 * min(1, i / 7) + .12 * math.sin(min(1, i / 12) * pi), .2 + .8 * min(1, i / 9) + .16 * math.sin(max(0, i - 4) / 10 * pi)) for i in range(15)] + [idle[0]]
+        pronto = [cena(*amola(min(i, 10), .13), prato=.25 + .75 * min(1, i / 5) + .18 * math.sin(min(1, i / 9) * pi), frente=fim(i)) for i in range(18)]
+        some = [[e[:1] + tuple(v * 1 for v in e[1:]) for e in cena(1 + .3 * i / 14, max(.05, 1 - i / 14))] for i in range(15)]
+        return {'idle_empty': idle, 'cooking_pre_loop': loop[:20], 'cooking_loop': loop, 'cooking_pst': pronto, 'idle_full': cheio, 'hit_empty': [bate(i) for i in range(11)], 'hit_cooking': [bate(i) for i in range(11)], 'hit_full': [bate(i, prato=1) for i in range(11)],
+                'place': entra, 'idle_ground': [cena(.72, .72)], 'collapse': [cena(1 - .28 * i / 9, 1 - .28 * i / 9 - .15 * math.sin(i / 9 * pi)) for i in range(10)], 'burnt_collapse': some}
     def vento(s): return [[(s, 1, 0, -.028 * math.sin(i / 60 * math.pi * 2), 1 + .012 * math.sin(i / 60 * math.pi * 2), 0, 0)] for i in range(60)]
     def mexe(s, a=.09): return [[el(s, 1 + a * math.sin(i / 12 * math.pi * 3) * (1 - i / 12), 1 - a * math.sin(i / 12 * math.pi * 3) * (1 - i / 12))] for i in range(13)]
     bancos = {'warly_creamery': maquina('creamery', 290, 64, True), 'warly_brewer': maquina('brewer', 270, 62, False),

@@ -3,7 +3,7 @@ local zh = locale == "zh" or locale == "zhr" or locale == "zht" or locale == "ch
 local pt = locale == "pt" or locale == "br"
 
 name = "Bruno's Warly Skill Tree"
-version = "0.2.2"
+version = "0.3.0"
 author = "lisboamab"
 
 -- Autores e links completos: CREDITS.md.

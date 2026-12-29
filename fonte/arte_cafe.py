@@ -23,9 +23,9 @@ def bat_base(): return _bat_corpo()
 def bat_tampa():
     return forma('M68 54C70 34 150 34 152 54C152 68 68 68 68 54z', V, riscos(72, 44, 148, 62, 12, (20, 50), (.8, 2.2), -14) + mancha('M66 56C90 68 130 68 156 54V74H66z', V2, .9) + brilho(84, 40, 14, -2), 7) + forma('M90 42C90 33 130 33 130 42C130 49 90 49 90 42z', F, riscos(92, 38, 128, 46, 6, (10, 24), (.8, 1.8)) + mancha('M96 37h12v3H96z', FL), 5)
 def bat_vara():
-    v = forma('M104 58L105 0H115L116 58z', M, ''.join(risco(100, y, 112, y-2, 1.5) for y in range(4, 58, 8)) + mancha('M111 0h8v60h-8z', '#2c1d14', .5), 5)
+    v = forma('M103 112L105 0H115L117 112z', M, ''.join(risco(100, y, 112, y-2, 1.5) for y in range(4, 112, 8)) + mancha('M111 0h8v114h-8z', '#2c1d14', .5), 5)
     return v + forma('M80 -2C78 -13 142 -13 140 -2C141 8 79 8 80 -2z', M, riscos(82, -8, 138, 4, 8, (14, 36), (.8, 2)) + mancha('M78 0h64v10H78z', '#2c1d14', .45), 6)
-def bater(): return bat_base() + bat_vara() + bat_tampa()
+def bater(): return bat_base() + bat_vara() + _frente(bat_base, 110, 57, 38, 11) + bat_tampa()
 # ---------------- cafeteira
 def cafe_base():
     d = 'M80 58C76 92 58 112 54 142C54 164 166 164 166 142C162 112 144 92 140 58z'
@@ -178,6 +178,13 @@ MUNDO = {'creamery': bat_base, 'creamery_front': lambda: _frente(bat_base, 110, 
     'brewer': cafe_base, 'brewer_front': lambda: _frente(cafe_base, 110, 57, 32, 9), 'brewer_lid': cafe_tampa,
     'bush_empty': arbusto, 'bush_full': lambda: arbusto(True), 'bush_dead': lambda: arbusto(False, True), 'beans': graos, 'seeds': sementes, 'lunchbox': marmita, 'lunchbox_open': lambda: marmita(True),
     **{'spice_' + n: monte(n) for n in TEMP}, **{'garnish_' + n: guarnicao(n) for n in TEMP}, **PRATOS}
+def efeitos(): # quatro peças pequenas numa célula: vapor, duas chamas e a gota de leite
+    vapor = mancha('M58 118C34 104 40 86 56 74C72 62 70 50 54 40C44 32 48 16 66 8C62 20 66 26 78 34C98 48 94 68 78 80C64 90 60 100 72 112C70 118 64 120 58 118z', '#e6dfd2', .5) + mancha('M62 108C48 98 52 88 64 78C80 66 80 52 64 40C58 34 56 26 60 18C64 30 74 32 82 42C92 56 84 68 72 78C60 88 56 98 62 108z', '#fffaf0', .55) + risco(84, 96, 92, 70, 3, '#e6dfd2', 5, .5) + risco(38, 62, 44, 40, 3, '#e6dfd2', -4, .5)
+    def fogo(d, i): return forma(d, '#c4521f', mancha(i, '#e8a63c') + riscos(40, 40, 90, 92, 6, (10, 24), (1, 2), 0, 80, '#7a2a10'), 5.5)
+    a = fogo('M36 92C26 70 44 62 44 38C58 44 60 54 62 60C68 48 66 34 74 22C78 44 98 60 92 92C80 102 48 102 36 92z', 'M50 94C44 78 58 74 62 64C68 76 82 78 78 94z')
+    b = fogo('M36 92C30 74 40 66 36 48C50 52 54 62 56 68C58 54 52 40 60 26C70 40 72 52 76 60C82 54 84 46 88 40C94 60 98 74 92 92C80 102 48 102 36 92z', 'M50 94C48 82 56 80 58 70C68 78 82 80 78 94z')
+    gota = forma('M64 24C76 46 88 58 86 74C82 94 46 94 42 74C40 58 52 46 64 24z', '#e9e0cb', mancha('M70 24C84 50 82 76 60 90H92V24z', '#b3a88f'), 6)
+    return ''.join(f'<g transform="translate({x-18} {y-30})">{f}</g>' for f, x, y in ((vapor, 0, 0), (a, 128, 0), (b, 0, 128), (gota, 128, 128)))
 CHAPEUS = {'warly_pouch_large': lambda: chapeu('#b58a5c', '#6e4d2f', '#e0bd90'), 'warly_pouch_chilled': lambda: chapeu('#7f9fae', '#456371', '#cfe3ea', True)}
 ICONE = {'warly_bouillabaisse': tigela, 'warly_creamery_item': bater, 'warly_brewer_item': cafeteira, 'warly_coffee_beans': graos, 'warly_coffee_seeds': sementes, 'warly_toucan': tucano, 'warly_lunchbox': marmita, 'warly_dining_table': mesa, **CHAPEUS,
     **{'warly_spice_' + n: monte(n) for n in TEMP}, **{'warly_spice_' + n + '_over': guarnicao(n) for n in TEMP}, **PRATOS}
