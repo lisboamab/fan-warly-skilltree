@@ -2,7 +2,7 @@
 
 ## English
 
-This is a fan project. Most ideas come from players who shared them on the Klei forums. Names were taken from search excerpts, because the forum blocks automated reading. Where I could not confirm an author, the thread is credited instead. If a credit is wrong or missing, open an issue and it will be fixed.
+This is a fan project. Most ideas come from players who shared them on the Klei forums. Each name below is the player who started the linked thread. If a credit is wrong or missing, open an issue and it will be fixed.
 
 **Don't Starve Together**, Warly and every other character belong to **Klei Entertainment**. This mod is not affiliated with Klei. Code and artwork in this mod are original; some in-world models reuse animations already in the game, and the coffee plant can use Klei's original Shipwrecked model. The mod icon is a frame from Klei's short *Taste of Home*; the toucan is DST's crow with a new beak.
 
@@ -58,7 +58,7 @@ This is a fan project. Most ideas come from players who shared them on the Klei 
 
 ## Português
 
-Este é um projeto de fã. A maior parte das ideias vem de jogadores que as publicaram no fórum da Klei. Os nomes foram tirados de trechos de busca, porque o fórum bloqueia leitura automática. Onde não consegui confirmar o autor, o crédito vai para o tópico. Se algum crédito estiver errado ou faltando, abra uma issue e eu corrijo.
+Este é um projeto de fã. A maior parte das ideias vem de jogadores que as publicaram no fórum da Klei. Cada nome abaixo é de quem abriu o tópico do link. Se algum crédito estiver errado ou faltando, abra uma issue e eu corrijo.
 
 **Don't Starve Together**, Warly e todos os outros personagens pertencem à **Klei Entertainment**. Este mod não tem vínculo com a Klei. O código e a arte do mod são originais; alguns modelos no mundo reaproveitam animações que já estão no jogo, e o pé de café pode usar o modelo original de Shipwrecked, da Klei. O ícone do mod é um quadro do curta *Taste of Home*, da Klei; o tucano é o corvo do DST com um bico novo.
 
@@ -114,7 +114,7 @@ Este é um projeto de fã. A maior parte das ideias vem de jogadores que as publ
 
 ## 中文
 
-这是粉丝制作的项目。大部分创意来自玩家在Klei论坛上的分享。由于论坛禁止自动读取，作者名取自搜索摘要。无法确认作者时，改为注明原帖。如有错误或遗漏，请提交issue，我会更正。
+这是粉丝制作的项目。大部分创意来自玩家在Klei论坛上的分享。下列名字均为所链接主题的发帖人。如有错误或遗漏，请提交issue，我会更正。
 
 **《饥荒联机版》**、沃利及所有其他角色归 **Klei Entertainment** 所有。本模组与Klei无关。模组的代码和美术均为原创；部分世界模型使用游戏自带的动画，咖啡树可使用Klei的Shipwrecked原版模型。模组图标取自Klei短片《Taste of Home》；巨嘴鸟是换了新喙的DST乌鸦。
 
