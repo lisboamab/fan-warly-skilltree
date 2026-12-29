@@ -2,6 +2,22 @@
 
 ![preview](workshop/preview.jpg)
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/0b7694e9-3549-4d50-abb4-57003cf45750" alt="Warly skill tree in game" width="600"><br>
+  <sub>Skill tree · Árvore de habilidades · 技能树</sub>
+</p>
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="https://github.com/user-attachments/assets/e7db1d85-fdf3-4b6c-b9a4-e3a219fcd772" alt="Warly milking a beefalo" width="400"><br><sub>Milking · Ordenha · 挤奶</sub></td>
+    <td align="center" width="50%"><img src="https://github.com/user-attachments/assets/9faa96fb-23a3-4ae8-af33-6856682fe82e" alt="Portable Churn and cooking pot working side by side" width="400"><br><sub>Portable Churn · Batedeira Portátil · 便携搅乳器</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="https://github.com/user-attachments/assets/3f29cc73-b2e3-41a6-80b2-93b01956b441" alt="Warly finding coffee seeds" width="400"><br><sub>Coffee seeds · Sementes de café · 咖啡种子</sub></td>
+    <td align="center" width="50%"><img src="https://github.com/user-attachments/assets/e19b55e4-8286-41da-b44a-c6873f05ab09" alt="Warly eating Maman's Bouillabaisse next to a tentacle" width="400"><br><sub>Maman's Bouillabaisse · Bouillabaisse da Maman · 妈妈的马赛鱼汤</sub></td>
+  </tr>
+</table>
+
 ## English
 
 A fan-made skill tree for Warly, with 30 skills in 4 branches plus lunar and shadow affinity.
